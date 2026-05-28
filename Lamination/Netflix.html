@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Netflix Notice</title>
+<style>
+    @page {
+        size: 5.5in 8.5in; /* Half of standard US Letter */
+        margin: 0; 
+    }
+    
+    * {
+        box-sizing: border-box;
+    }
+    
+    body {
+        margin: 0;
+        padding: 0.8in 0.5in;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: #ffffff;
+        background-color: #111111;
+        text-align: center;
+        height: 100vh;
+        -webkit-print-color-adjust: exact; /* Ensures colors print */
+        print-color-adjust: exact;
+    }
+    
+    .warning-header {
+        background-color: #e50914; /* Netflix Red */
+        color: #ffffff;
+        padding: 12px;
+        font-size: 16pt;
+        font-weight: 900;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border-radius: 4px;
+        margin-bottom: 25px;
+    }
+    
+    h1 {
+        font-size: 28pt;
+        font-weight: 900;
+        margin: 0 0 5px 0;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: -1px;
+    }
+    
+    h2 {
+        font-size: 22pt;
+        font-weight: 800;
+        color: #e50914;
+        margin: 0 0 25px 0;
+        text-transform: uppercase;
+    }
+    
+    .divider {
+        height: 2px;
+        background-color: #333333;
+        margin: 20px 0;
+    }
+    
+    .instruction-text {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #cccccc;
+        text-align: left;
+        margin-bottom: 20px;
+    }
+    
+    ul {
+        text-align: left;
+        margin: 0 auto 25px auto;
+        padding-left: 20px;
+        max-width: 95%;
+    }
+    
+    li {
+        font-size: 12pt;
+        margin-bottom: 12px;
+        color: #ffffff;
+        line-height: 1.4;
+    }
+    
+    li strong {
+        color: #ffc107; /* Warning yellow */
+    }
+    
+    .repercussions-box {
+        background-color: rgba(229, 9, 20, 0.1);
+        border: 2px solid #e50914;
+        border-radius: 6px;
+        padding: 15px;
+        margin-top: 25px;
+        text-align: left;
+    }
+    
+    .repercussions-title {
+        color: #e50914;
+        font-weight: bold;
+        font-size: 13pt;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: block;
+    }
+    
+    .repercussions-text {
+        font-size: 11pt;
+        line-height: 1.4;
+        color: #eeeeee;
+        margin: 0;
+    }
+    
+    .footer {
+        font-size: 10pt;
+        color: #666666;
+        margin-top: 35px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+</style>
+</head>
+<body>
+
+    <div class="warning-header">⚠️ SYSTEM NOTICE ⚠️</div>
+    
+    <h1>DO NOT LOG OUT</h1>
+    <h2>OF NETFLIX</h2>
+    
+    <div class="divider"></div>
+    
+    <div class="instruction-text">
+        Logging out of this account disrupts network profiles, breaks device syncing, and causes immediate administrative lockouts for everyone.
+    </div>
+    
+    <ul>
+        <li><strong>NEVER</strong> click "Sign Out" or "Switch Accounts".</li>
+        <li><strong>NEVER</strong> alter profile names, settings, or pin codes.</li>
+        <li><strong>NEVER</strong> attempt to change account passwords.</li>
+    </ul>
+    
+    <div class="repercussions-box">
+        <span class="repercussions-title">🚨 CONSEQUENCES OF NON-COMPLIANCE</span>
+        <p class="repercussions-text">
+            All session logouts are automatically tracked via server and device audit logs. Any individual found logging out of this workstation will face <strong>immediate suspension of device privileges and formal disciplinary repercussions</strong>.
+        </p>
+    </div>
+    
+    <div class="footer">BY ORDER OF ADMINISTRATION</div>
+
+</body>
+</html>
