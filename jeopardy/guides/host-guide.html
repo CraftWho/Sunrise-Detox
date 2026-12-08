@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunrise Detox Jeopardy - Host Guide and Answer Key</title>
+    <style>
+        @page { size: letter landscape; margin: 0.4in; }
+        * { box-sizing: border-box; }
+        html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { margin: 0; font-family: 'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; color: #111; background: #e5e7eb; }
+
+        .toolbar { position: sticky; top: 0; z-index: 10; background: #064e3b; color: #fff; padding: 10px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .toolbar b { font-size: 1rem; }
+        .toolbar button { background: #facc15; color: #111; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+        .toolbar span { font-size: .8rem; opacity: .8; }
+
+        .page { background: #fff; width: 10.2in; min-height: 7.7in; margin: 14px auto; padding: 0.25in 0.3in; box-shadow: 0 2px 10px rgba(0,0,0,.25); break-after: page; page-break-after: always; position: relative; }
+        .page:last-child { break-after: auto; page-break-after: auto; }
+        .band { background: #064e3b; color: #fff; border-radius: 6px; padding: 6px 12px; display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+        .band h1 { font-size: 1.2rem; margin: 0; letter-spacing: .02em; }
+        .band .tag { font-size: .8rem; color: #facc15; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+        /* ---- Host guide page ---- */
+        .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+        h2 { font-size: .88rem; margin: 9px 0 4px; color: #065f46; text-transform: uppercase; letter-spacing: .06em; border-bottom: 2px solid #d1fae5; padding-bottom: 3px; }
+        .guide p, .guide li { font-size: .76rem; line-height: 1.32; margin: 2px 0; }
+        .guide ul, .guide ol { margin: 4px 0 4px 18px; padding: 0; }
+        .box { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 5px 9px; margin: 5px 0; font-size: .74rem; line-height: 1.3; }
+        .box.warn { background: #fffbeb; border-color: #fde68a; }
+        table.pts { border-collapse: collapse; width: 100%; font-size: .74rem; margin: 4px 0; }
+        table.pts td, table.pts th { border: 1px solid #d1d5db; padding: 3px 6px; text-align: left; vertical-align: top; }
+        table.pts th { background: #f3f4f6; }
+
+        /* ---- Answer key pages ---- */
+        table.key { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        table.key th { background: #16a34a; color: #fff; font-size: .74rem; padding: 4px 4px; text-transform: uppercase; letter-spacing: .04em; border: 1px solid #fff; }
+        table.key td { border: 1px solid #d1d5db; padding: 4px 6px; vertical-align: top; }
+        .val { display: inline-block; background: #facc15; color: #111; font-weight: 900; font-size: .68rem; border-radius: 999px; padding: 0 7px; margin-bottom: 2px; }
+        .q { font-size: .76rem; line-height: 1.25; margin-bottom: 3px; }
+        .a { font-size: .8rem; font-weight: 800; color: #047857; background: #ecfdf5; border-left: 3px solid #10b981; padding: 2px 5px; border-radius: 0 4px 4px 0; }
+        .foot { position: absolute; bottom: 0.15in; left: 0.3in; right: 0.3in; font-size: .65rem; color: #6b7280; display: flex; justify-content: space-between; }
+
+        @media print {
+            body { background: #fff; }
+            .toolbar { display: none; }
+            .page { margin: 0; box-shadow: none; width: auto; min-height: 0; height: 7.65in; padding: 0.1in 0.15in; overflow: hidden; }
+            tr { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<div class="toolbar">
+    <b>Host Guide &amp; Answer Key</b>
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <span>Landscape, letter size. This page reads the questions straight from the game, so it is always up to date.</span>
+</div>
+
+<!-- ============ PAGE 1: HOST GUIDE ============ -->
+<section class="page guide">
+    <div class="band"><h1>Sunrise Detox Jeopardy: Host Guide</h1><div class="tag">Read this first</div></div>
+    <div class="cols">
+        <div>
+            <h2>Setting up</h2>
+            <ol>
+                <li>Open the game and tap <b>ENTER EXPERIENCE</b>, then <b>TAP TO START</b>.</li>
+                <li>Pick the display: <b>TV</b> (big screen, answer hidden) or <b>MOBILE</b> (host phone, answer key always visible to you).</li>
+                <li>Choose <b>2, 3 or 4 teams</b>, then pick a question set.</li>
+                <li>Tap any team name or score to rename or correct it. The <b>green</b> team is up.</li>
+            </ol>
+
+            <h2>Playing a question</h2>
+            <ol>
+                <li>The active team picks a category and dollar amount. The question opens, the <b>30-second timer</b> starts and the think music plays.</li>
+                <li>Read the question aloud and listen for the team's answer.</li>
+                <li><b>CORRECT:</b> the team earns the dollar value. <b>WRONG:</b> the team loses it and any team that has not yet missed it may try to <b>steal</b>.</li>
+                <li><b>SKIP (NO ONE GOT IT):</b> use when nobody answers. No points change.</li>
+                <li>In <b>TV</b> mode the answer appears when the question is settled. Tap <b>CONTINUE</b> to return to the board.</li>
+            </ol>
+            <div class="box"><b>Timer ran out?</b> Tap CORRECT and pick which team to award, or tap WRONG to open the steal menu. Use <b>PAUSE</b> if you need to stop the clock.</div>
+        </div>
+        <div>
+            <h2>Scoring at a glance</h2>
+            <table class="pts">
+                <tr><th style="width:34%">Situation</th><th>What happens</th></tr>
+                <tr><td>Correct answer</td><td>Team earns the full dollar value.</td></tr>
+                <tr><td>Wrong answer</td><td>Team loses the full dollar value, then a steal is offered.</td></tr>
+                <tr><td>Steal: correct</td><td>Stealing team earns the full value and the question ends.</td></tr>
+                <tr><td>Steal: wrong</td><td>Stealing team loses the full value. Another team may still try.</td></tr>
+                <tr><td>Daily Double</td><td>Team wagers <b>$5 up to their score or $1,000</b>, whichever is higher. They win or lose the wager.</td></tr>
+                <tr><td>Floor</td><td>A team's score never drops below $0.</td></tr>
+            </table>
+
+            <h2>Turns</h2>
+            <ul>
+                <li>A team that answers correctly <b>picks again</b>, up to <b>2 correct in a row</b> (see the <b>Streak</b> counter).</li>
+                <li>After 2 in a row, or after a miss, a steal or a skip, the turn passes to the next team in order.</li>
+                <li>To change whose turn it is, tap <b>TAP TO SET TURN</b> under a team.</li>
+                <li>There are <b>25 questions</b> per game. Daily Doubles are hidden on the board: <b>1</b> with 2 or 3 teams, <b>2</b> with 4 teams.</li>
+                <li>The highest score after the last tile wins. A tie is shown as a shared win.</li>
+            </ul>
+
+            <h2>Tips</h2>
+            <div class="box warn">
+                Read each clue twice for the group. Accept answers that mean the same thing as the key (for example "doctor" for "physician"). The answer key's "What is...?" form is just the Jeopardy style, not required.
+            </div>
+            <div class="box">
+                <b>Sounds:</b> the Sound Board (<i>sound-test.html</i>) lets you change what plays for each moment. Pick, preview, then press <b>Save changes</b>.
+            </div>
+        </div>
+    </div>
+    <div class="foot"><span>Sunrise Detox: Recovery Jeopardy</span><span>Host Guide</span></div>
+</section>
+
+<div id="key-pages"></div>
+
+<script src="../js/questions.js"></script>
+<script>
+    const VALUES = [100, 200, 300, 400, 500];
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const host = document.getElementById('key-pages');
+    const sets = Object.values(ALL_GAMES);
+
+    sets.forEach((game, n) => {
+        const cats = Object.keys(game.data);
+        let html = '<section class="page"><div class="band"><h1>' + esc(game.title) + '</h1><div class="tag">Answer Key &middot; Set ' + (n + 1) + ' of ' + sets.length + '</div></div>';
+        html += '<table class="key"><thead><tr>' + cats.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>';
+        VALUES.forEach(v => {
+            html += '<tr>' + cats.map(c => {
+                const e = game.data[c][v];
+                return '<td><span class="val">$' + v + '</span><div class="q">' + esc(e.q) + '</div><div class="a">' + esc(e.a) + '</div></td>';
+            }).join('') + '</tr>';
+        });
+        html += '</tbody></table><div class="foot"><span>Sunrise Detox: Recovery Jeopardy</span><span>' + esc(game.title) + ' &middot; page ' + (n + 2) + '</span></div></section>';
+        host.insertAdjacentHTML('beforeend', html);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Sound credits
+-------------
+think-music.wav, daily-double.wav, times-up.wav : original sounds generated for this game.
+
+The following are CC0 / public domain (no attribution required), from OpenGameArt.org:
+correct.wav : "Pleasing Bell Sound Effect" https://opengameart.org/content/pleasing-bell-sound-effect
+wrong.mp3   : "Game Over Trumpet SFX"     https://opengameart.org/content/game-over-trumpet-sfx
+win.mp3     : "win sound effect"          https://opengameart.org/content/win-sound-effect

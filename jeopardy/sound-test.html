@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunrise Detox Jeopardy - Sound Board</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #06130d; color: #e5e7eb; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 20px; }
+        .wrap { max-width: 900px; margin: 0 auto; }
+        h1 { margin: 0 0 4px; font-size: 1.6rem; color: #facc15; }
+        h2 { margin: 28px 0 10px; font-size: 1rem; letter-spacing: .08em; text-transform: uppercase; color: #9ca3af; }
+        p.sub { margin: 0 0 18px; color: #9ca3af; font-size: .9rem; line-height: 1.4; }
+        .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #0b2418; border: 1px solid #14532d; border-radius: 10px; padding: 12px 14px; }
+        .bar label { font-weight: 700; font-size: .85rem; }
+        input[type=range] { width: 180px; }
+        button { cursor: pointer; font: inherit; }
+        .btn { background: #16a34a; color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; font-weight: 700; }
+        .btn.alt { background: #1f2937; border: 1px solid #374151; color: #e5e7eb; }
+        .btn:active { transform: scale(.96); }
+        .btn:disabled { opacity: .35; cursor: default; }
+        .row.changed { background: rgba(250, 204, 21, .07); }
+        .row { display: grid; grid-template-columns: 170px 1fr 54px; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #14301f; }
+        .row .name { font-weight: 800; }
+        .row .when { font-size: .78rem; color: #9ca3af; margin-top: 2px; }
+        select { width: 100%; background: #0b2418; color: #e5e7eb; border: 1px solid #14532d; border-radius: 8px; padding: 10px; font: inherit; }
+        .play { background: #facc15; color: #1a1a1a; border: 0; border-radius: 8px; height: 40px; font-weight: 900; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip { background: #0b2418; border: 1px solid #14532d; color: #e5e7eb; border-radius: 999px; padding: 8px 14px; font-size: .85rem; }
+        .chip:hover { background: #14532d; }
+        .chip.file { border-color: #ca8a04; }
+        .note { font-size: .8rem; color: #9ca3af; line-height: 1.5; background: #0b2418; border-radius: 8px; padding: 12px 14px; margin-top: 22px; }
+        .note code { background: #06130d; padding: 1px 5px; border-radius: 4px; color: #facc15; }
+        @media (max-width: 560px) { .row { grid-template-columns: 1fr 54px; } .row .info { grid-column: 1 / -1; } }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Sound Board</h1>
+    <p class="sub">Pick the sound for each moment in the game. Changing a dropdown only <b>plays a preview</b>; nothing changes in the game until you press <b>Save changes</b>.</p>
+
+    <div class="bar">
+        <label for="vol">Volume</label>
+        <input id="vol" type="range" min="0" max="100" step="5">
+        <span id="vol-label">80%</span>
+        <button class="btn alt" onclick="SDAudio.stopAll()">&#9632; Stop</button>
+        <button class="btn" onclick="runDemo()">&#9654; Play a sample game</button>
+        <button class="btn alt" onclick="resetAll()">Reset to defaults</button>
+    </div>
+
+    <div class="bar" id="savebar" style="margin-top:10px">
+        <span id="save-status" style="flex:1;font-size:.9rem;color:#9ca3af">No changes</span>
+        <button class="btn alt" id="discard-btn" onclick="discard()" disabled>Discard changes</button>
+        <button class="btn" id="save-btn" onclick="save()" disabled>Save changes</button>
+    </div>
+
+    <h2>Game moments</h2>
+    <div id="rows"></div>
+
+    <h2>Every sound (tap to hear)</h2>
+    <div class="chips" id="all-sounds"></div>
+
+    <div class="note">
+        <b>Add your own sound:</b> copy the file into the <code>audio/</code> folder, then add one line to <code>FILE_SOUNDS</code> at the top of <code>js/audio.js</code>
+        (for example <code>'file-mine': ['My sound', 'audio/mine.mp3']</code>). It will then appear in every dropdown here.<br>
+        <b>Choices are saved per device.</b> Set them once on the device you play on (the TV laptop, the host phone).<br>
+        <b>Think music</b> must be a recording because it pauses and resumes with the timer.
+    </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script>
+    const rows = document.getElementById('rows');
+
+    function optionsFor(kind) {
+        const opts = [['none', '(no sound)']];
+        Object.entries(SDAudio.FILE_SOUNDS).forEach(([id, v]) => opts.push([id, '♫ ' + v[0]]));
+        if (kind !== 'files') Object.entries(SDAudio.SYNTH_SOUNDS).forEach(([id, v]) => opts.push([id, '✦ ' + v[0]]));
+        return opts;
+    }
+
+    // "draft" = what's selected on this page; "saved" = what the game actually uses.
+    const evKeys = Object.keys(SDAudio.EVENTS);
+    let draft = {};
+    function loadDraft() { evKeys.forEach(ev => { draft[ev] = SDAudio.getSound(ev); }); }
+    function isChanged(ev) { return draft[ev] !== SDAudio.getSound(ev); }
+    function anyChanged() { return evKeys.some(isChanged); }
+    function refreshStatus() {
+        const n = evKeys.filter(isChanged).length;
+        document.getElementById('save-status').textContent = n ? n + ' unsaved change' + (n > 1 ? 's' : '') + ' (the game is not using them yet)' : 'No changes';
+        document.getElementById('save-btn').disabled = !n;
+        document.getElementById('discard-btn').disabled = !n;
+        document.querySelectorAll('.row').forEach((r, i) => r.classList.toggle('changed', isChanged(evKeys[i])));
+    }
+    function P(ev) { SDAudio.stopAll(); SDAudio.playSound(draft[ev]); }   // preview the DRAFT pick
+    function save() { evKeys.forEach(ev => SDAudio.setSound(ev, draft[ev])); refreshStatus(); }
+    function discard() { loadDraft(); build(); }
+    window.addEventListener('beforeunload', e => { if (anyChanged()) { e.preventDefault(); e.returnValue = ''; } });
+
+    function build() {
+        rows.innerHTML = '';
+        Object.entries(SDAudio.EVENTS).forEach(([ev, info]) => {
+            const row = document.createElement('div');
+            row.className = 'row';
+            const sel = document.createElement('select');
+            optionsFor(info.kind).forEach(([id, label]) => {
+                const o = document.createElement('option');
+                o.value = id; o.textContent = label;
+                sel.appendChild(o);
+            });
+            sel.value = draft[ev];
+            sel.onchange = () => { draft[ev] = sel.value; P(ev); refreshStatus(); };
+            const play = document.createElement('button');
+            play.className = 'play'; play.innerHTML = '&#9654;'; play.title = 'Play';
+            play.onclick = () => P(ev);
+            row.innerHTML = '<div class="info"><div class="name">' + info.label + '</div><div class="when">' + info.when + '</div></div>';
+            const cell = document.createElement('div'); cell.appendChild(sel);
+            row.appendChild(cell); row.appendChild(play);
+            rows.appendChild(row);
+        });
+        refreshStatus();
+
+        const all = document.getElementById('all-sounds');
+        all.innerHTML = '';
+        Object.entries(SDAudio.FILE_SOUNDS).forEach(([id, v]) => {
+            const b = document.createElement('button'); b.className = 'chip file'; b.textContent = '♫ ' + v[0];
+            b.onclick = () => { SDAudio.stopAll(); SDAudio.playSound(id); }; all.appendChild(b);
+        });
+        Object.entries(SDAudio.SYNTH_SOUNDS).forEach(([id, v]) => {
+            const b = document.createElement('button'); b.className = 'chip'; b.textContent = '✦ ' + v[0];
+            b.onclick = () => { SDAudio.stopAll(); SDAudio.playSound(id); }; all.appendChild(b);
+        });
+    }
+
+    // Walks through a typical start of a game so you can judge how the sounds flow together.
+    let demoTimers = [];
+    function runDemo() {
+        demoTimers.forEach(clearTimeout); demoTimers = [];
+        SDAudio.stopAll();
+        const steps = [
+            [0,     () => P('intro')],
+            [3500,  () => P('select')],      // start button -> team select
+            [4800,  () => P('click')],       // TV / Mobile toggle
+            [6000,  () => P('select')],      // team count -> category menu
+            [7400,  () => P('gameStart')],   // category set -> the board
+            [10000, () => P('tile')],        // tile -> question
+            [10600, () => P('theme')],
+            [14500, () => { P('correct'); }],
+            [17000, () => P('tile')],
+            [17600, () => P('theme')],
+            [20500, () => { P('wrong'); }],
+            [22500, () => P('steal')],
+            [24000, () => P('correct')],
+            [27000, () => P('win')]
+        ];
+        steps.forEach(([t, fn]) => demoTimers.push(setTimeout(fn, t)));
+    }
+
+    function resetAll() {
+        if (!confirm('Reset every sound to the original defaults?')) return;
+        SDAudio.resetSounds(); loadDraft(); build();
+    }
+
+    const vol = document.getElementById('vol'), volLabel = document.getElementById('vol-label');
+    vol.value = Math.round(SDAudio.getVolume() * 100);
+    volLabel.textContent = vol.value + '%';
+    vol.oninput = () => { SDAudio.setVolume(vol.value / 100); volLabel.textContent = vol.value + '%'; };
+    vol.onchange = () => P('correct');
+
+    document.addEventListener('click', () => SDAudio.unlock(), { once: true });
+    loadDraft();
+    build();
+</script>
+</body>
+</html>

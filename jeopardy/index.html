@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Sunrise Detox Jeopardy - Host Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body> 
+
+    <div id="splash-screen">
+        <h1 class="text-gray-400 text-sm tracking-[0.3em] uppercase mb-6">Sunrise Detox</h1>
+        <button id="activate-app-btn" class="text-2xl font-bold text-white border-2 border-white px-8 py-4 rounded-full">ENTER EXPERIENCE</button>
+    </div>
+
+    <div id="intro-overlay">
+        <div id="intro-sun" class="sun-graphic"></div>
+        <div class="ocean"></div>
+        <div id="intro-text" class="intro-content">
+            <h1 class="text-3xl font-extrabold text-white tracking-wide mb-2"><span class="text-yellow-400">SUNRISE</span> DETOX</h1>
+            <p class="text-xs text-blue-200 uppercase font-semibold mb-8">Recovery Jeopardy</p>
+            <button id="intro-btn" class="px-8 py-4 text-lg font-bold text-blue-900 bg-yellow-400 rounded-full shadow-lg">TAP TO START</button>
+        </div>
+    </div>
+
+    <div id="team-select-screen" class="screen">
+        <button onclick="goBackToSplash()" class="absolute top-6 left-6 bg-gray-800 text-white text-xs py-2 px-4 rounded border border-gray-600">&larr; BACK</button>
+        <div class="sun-graphic" style="opacity:1; transform:translateY(0); margin-bottom:20px;"></div>
+        <h1 class="text-sm font-black text-gray-400 tracking-widest mb-3">DISPLAY</h1>
+        <div class="flex gap-3 mb-2">
+            <button id="mode-tv" onclick="SDAudio.click(); setMode('tv')" class="mode-btn">&#128250; TV</button>
+            <button id="mode-mobile" onclick="SDAudio.click(); setMode('mobile')" class="mode-btn">&#128241; MOBILE</button>
+        </div>
+        <p id="mode-hint" class="text-xs text-gray-400 mb-8 text-center px-6"></p>
+        <h1 class="text-2xl font-black text-white mb-8">HOW MANY TEAMS?</h1>
+        <div class="flex gap-4">
+            <button onclick="setTeams(2)" class="menu-btn px-8">2</button>
+            <button onclick="setTeams(3)" class="menu-btn px-8">3</button>
+            <button onclick="setTeams(4)" class="menu-btn px-8">4</button>
+        </div>
+    </div>
+
+    <div id="menu-screen" class="screen">
+        <button onclick="showScreen('team-select-screen')" class="absolute top-6 left-6 bg-gray-800 text-white text-xs py-2 px-4 rounded border border-gray-600">&larr; BACK</button>
+        <h1 class="text-xl font-extrabold text-white mb-6 mt-8 text-center">SELECT CATEGORY SET</h1>
+        <div class="menu-grid" id="game-list"></div>
+    </div>
+
+    <div id="game-container">
+        <div class="flex justify-between items-center mb-2 px-1">
+            <button onclick="backToMenu()" class="bg-gray-800 text-white text-[10px] py-2 px-3 rounded border border-gray-600">&larr; MENU</button>
+            <h2 id="current-game-title" class="text-white font-bold text-xs">GAME</h2>
+            <div id="streak-info" class="text-[10px] text-yellow-400 font-bold uppercase">Streak: 0/2</div>
+        </div>
+       
+        <div id="scoreboard" class="scoreboard-container"></div>
+        <div id="jeopardy-board" class="jeopardy-board"></div>
+    </div>
+
+    <div id="daily-double-modal" class="modal">
+        <div class="modal-content !bg-green-950 !text-white border-4 border-yellow-400">
+            <h2 class="text-4xl font-black text-yellow-400 mb-6 text-center">DAILY DOUBLE</h2>
+            <div class="mb-6 w-full">
+                <label id="dd-wager-label" class="block text-white text-lg mb-2 text-center">Enter Wager:</label>
+                <input type="number" id="dd-wager-input" class="text-4xl font-bold text-center w-full p-4 rounded-lg text-black" value="100">
+            </div>
+            <button id="submit-wager-btn" class="game-btn bg-yellow-400 text-green-950">PLACE BET</button>
+        </div>
+    </div>
+
+    <div id="question-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center border-b pb-2">
+                <span id="modal-category" class="text-xs font-bold text-green-600 uppercase">Category</span>
+                <span id="modal-points" class="text-xl font-black text-yellow-600">$000</span>
+            </div>
+            
+            <div id="modal-question-text" class="modal-question"></div>
+            
+            <div id="answer-block">
+                <div class="text-[10px] font-bold text-gray-400 uppercase text-center mt-2 tracking-widest"><span id="answer-label">Host Answer Key:</span></div>
+                <div id="modal-answer-text" class="modal-answer-host"></div>
+            </div>
+            
+            <div id="timer-row" class="flex justify-center items-center gap-4 mt-2 mb-2">
+                <div id="modal-timer" class="text-5xl font-black text-red-600">30</div>
+                <button onclick="toggleTimer()" id="timer-btn" class="bg-gray-200 text-gray-800 px-4 py-2 rounded font-bold text-xs">PAUSE</button>
+            </div>
+
+            <div id="action-area" >
+            <div id="standard-actions" style="display: block;">
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="handleCorrectAction()" class="game-btn bg-green-500">CORRECT</button>
+                    <button onclick="processIncorrect()" class="game-btn bg-red-500">WRONG</button>
+                </div>
+                <button onclick="skipQuestion()" class="mt-4 text-gray-400 text-xs font-bold py-3 w-full text-center">SKIP (NO ONE GOT IT)</button>
+            </div>
+
+            <div id="award-actions" style="display: none;" class="flex-col gap-2 mt-2">
+                <h3 class="text-sm font-bold text-center text-gray-600 uppercase mb-2">Timer Ended! Award Points To:</h3>
+                <div id="award-team-buttons" class="grid grid-cols-2 gap-2"></div>
+                <button onclick="cancelAwardSelection()" class="text-xs text-gray-400 mt-4 font-bold py-2 w-full">CANCEL / GO BACK</button>
+            </div>
+
+            <div id="steal-actions" style="display: none;" class="flex-col gap-2 mt-2">
+                <h3 class="text-lg font-black text-center text-yellow-500 uppercase mb-2">STEAL OPPORTUNITY!</h3>
+                <p class="text-xs text-center text-gray-500 mb-2">Select a team below if they wish to steal.</p>
+                <div id="steal-team-buttons" class="grid grid-cols-2 gap-2"></div>
+                <button onclick="skipSteal()" class="text-xs text-gray-400 mt-4 font-bold py-2 w-full border border-gray-200 rounded">NO ONE STEALS / SKIP</button>
+            </div>
+
+            <div id="steal-resolution" style="display: none;" class="flex-col gap-2 mt-2">
+                <h3 id="steal-resolution-text" class="text-lg font-black text-center text-blue-600 uppercase mb-4">TEAM IS STEALING</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <button id="steal-correct-btn" class="game-btn bg-green-500">CORRECT (AWARD)</button>
+                    <button id="steal-wrong-btn" class="game-btn bg-red-500">WRONG (DEDUCT)</button>
+                </div>
+                <button id="steal-cancel-btn" class="text-xs text-gray-400 mt-4 font-bold py-2 w-full">CANCEL / BACK TO STEAL MENU</button>
+            </div>
+            </div>
+
+            <div id="continue-actions" style="display: none;">
+                <button onclick="continueAfterAnswer()" class="game-btn bg-green-600">CONTINUE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="winner-modal" class="modal">
+        <div class="modal-content bg-yellow-400 justify-center items-center">
+            <h2 class="text-green-900 font-bold">CONGRATULATIONS</h2>
+            <h1 id="winner-name" class="text-4xl font-black text-green-900 my-6 text-center">TEAM</h1>
+            <button onclick="location.reload()" class="game-btn bg-green-900">PLAY AGAIN</button>
+        </div>
+    </div>
+
+
+    <script src="js/questions.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

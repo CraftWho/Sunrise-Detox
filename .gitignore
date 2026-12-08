@@ -1,1 +1,9 @@
 codebase_context.txt
+
+# Patient info - keep on this PC only
+Lead BHT Docs/
+*.xlsx
+~$*
+
+# Copyrighted sound clips - do not publish
+assets/audio/
