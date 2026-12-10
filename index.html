@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sunrise Detox Jeopardy</title>
-    <meta http-equiv="refresh" content="0; url=jeopardy/index.html">
+    <meta name="theme-color" content="#000000">
+    <title>Sunrise Detox Game Night</title>
+    <style>html, body { margin: 0; background: #000; }</style>
+    <!-- Jump straight to the game, keeping any ?query or #hash. replace() leaves no extra Back-button step. -->
+    <script>location.replace('jeopardy/index.html' + location.search + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0; url=jeopardy/index.html"></noscript>
 </head>
-<body style="background:#000;color:#9ca3af;font-family:sans-serif;text-align:center;padding-top:20vh">
-    <p>Loading Sunrise Detox Jeopardy&hellip;</p>
-    <p><a href="jeopardy/index.html" style="color:#22c55e">Tap here if it doesn't start</a></p>
+<body>
+    <noscript><p style="color:#9ca3af;font-family:sans-serif;text-align:center;padding-top:20vh"><a href="jeopardy/index.html" style="color:#22c55e">Open Sunrise Detox Game Night</a></p></noscript>
 </body>
 </html>
