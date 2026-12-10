@@ -6,3 +6,6 @@ The following are CC0 / public domain (no attribution required), from OpenGameAr
 correct.wav : "Pleasing Bell Sound Effect" https://opengameart.org/content/pleasing-bell-sound-effect
 wrong.mp3   : "Game Over Trumpet SFX"     https://opengameart.org/content/game-over-trumpet-sfx
 win.mp3     : "win sound effect"          https://opengameart.org/content/win-sound-effect
+
+Win screen and Survey Showdown sounds (drumroll, cheering crowd, fireworks, winner song, pause/play notes, survey ding, buzzer, cha-ching, suspense): original sounds made by the game itself (js/audio.js). No recordings.
+Win screen GIFs (images/win/): third-party meme clips supplied by the host; not covered by the credits above.

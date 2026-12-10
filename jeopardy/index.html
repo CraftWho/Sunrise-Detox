@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Sunrise Detox Jeopardy - Host Edition</title>
+    <title>Sunrise Detox Game Night - Host Edition</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/feud.css">
 </head>
 <body> 
+
+    <div id="fade-curtain"></div>
 
     <div id="splash-screen">
         <h1 class="text-gray-400 text-sm tracking-[0.3em] uppercase mb-6">Sunrise Detox</h1>
@@ -17,30 +20,129 @@
     </div>
 
     <div id="intro-overlay">
-        <div id="intro-sun" class="sun-graphic"></div>
-        <div class="ocean"></div>
+        <div class="sr-sky sr-night"></div>
+        <div class="sr-sky sr-dawn"></div>
+        <div class="sr-stars" style="box-shadow:6vw 8dvh 0 0px #fff, 14vw 22dvh 0 1px #fff, 22vw 6dvh 0 0px #fff, 31vw 16dvh 0 1px #fff, 40vw 5dvh 0 0px #fff, 47vw 24dvh 0 0px #fff, 58vw 9dvh 0 1px #fff, 66vw 19dvh 0 0px #fff, 73vw 6dvh 0 0px #fff, 81vw 14dvh 0 1px #fff, 89vw 8dvh 0 0px #fff, 95vw 21dvh 0 0px #fff, 10vw 34dvh 0 0px #fff, 27vw 30dvh 0 0px #fff, 52vw 32dvh 0 1px #fff, 77vw 29dvh 0 0px #fff, 92vw 33dvh 0 0px #fff, 3vw 26dvh 0 0px #fff, 62vw 28dvh 0 0px #fff, 37vw 36dvh 0 0px #fff"></div>
+        <div class="sr-day">
+            <div class="sr-cloud" style="top:12%;--s:1.1;animation-duration:70s;animation-delay:-10s"></div><div class="sr-cloud" style="top:24%;--s:0.8;animation-duration:95s;animation-delay:-55s"></div><div class="sr-cloud" style="top:34%;--s:1.4;animation-duration:60s;animation-delay:-30s"></div><div class="sr-cloud" style="top:18%;--s:0.65;animation-duration:120s;animation-delay:-80s"></div>
+            <svg class="sr-bird" style="top:16%;--s:1;animation-duration:19s;animation-delay:-4s" viewBox="0 0 28 14"><path d="M0 7 Q7 0 14 7 Q21 0 28 7"/></svg><svg class="sr-bird" style="top:21%;--s:0.75;animation-duration:23s;animation-delay:-11s" viewBox="0 0 28 14"><path d="M0 7 Q7 0 14 7 Q21 0 28 7"/></svg><svg class="sr-bird" style="top:27%;--s:0.9;animation-duration:17s;animation-delay:0s" viewBox="0 0 28 14"><path d="M0 7 Q7 0 14 7 Q21 0 28 7"/></svg><svg class="sr-bird" style="top:13%;--s:0.6;animation-duration:28s;animation-delay:-15s" viewBox="0 0 28 14"><path d="M0 7 Q7 0 14 7 Q21 0 28 7"/></svg>
+        </div>
+        <div id="intro-sun" class="sr-sunwrap">
+            <svg class="sr-rays" viewBox="-250 -250 500 500"><g class="sr-ray-spin"><path class="sr-ray" style="animation-delay:-0.00s" transform="rotate(0.0) scale(1,1)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-0.35s" transform="rotate(22.5) scale(1,0.72)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-0.70s" transform="rotate(45.0) scale(1,1)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-1.05s" transform="rotate(67.5) scale(1,0.72)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-1.40s" transform="rotate(90.0) scale(1,1)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-1.75s" transform="rotate(112.5) scale(1,0.72)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-2.10s" transform="rotate(135.0) scale(1,1)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-2.45s" transform="rotate(157.5) scale(1,0.72)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-2.80s" transform="rotate(180.0) scale(1,1)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-3.15s" transform="rotate(202.5) scale(1,0.72)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-3.50s" transform="rotate(225.0) scale(1,1)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-3.85s" transform="rotate(247.5) scale(1,0.72)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-4.20s" transform="rotate(270.0) scale(1,1)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-4.55s" transform="rotate(292.5) scale(1,0.72)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-4.90s" transform="rotate(315.0) scale(1,1)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/><path class="sr-ray" style="animation-delay:-5.25s" transform="rotate(337.5) scale(1,0.72)" d="M0,-92 C16,-116 -16,-140 0,-164 C16,-188 -16,-212 0,-236"/></g></svg>
+            <div class="sr-glow"></div><div class="sr-disc"></div>
+        </div>
+        <div class="sr-ocean">
+            <div class="sr-ocean-glow"></div>
+            <div class="sr-reflect"><i style="top:5%;width:110px;animation-delay:0s"></i><i style="top:17%;width:86px;animation-delay:-0.4s"></i><i style="top:30%;width:66px;animation-delay:-0.9s"></i><i style="top:43%;width:50px;animation-delay:-0.2s"></i><i style="top:56%;width:38px;animation-delay:-0.7s"></i><i style="top:69%;width:26px;animation-delay:-1.1s"></i><i style="top:81%;width:16px;animation-delay:-0.5s"></i></div>
+            <svg class="sr-wave w3" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0,30 Q150,0 300,30 T600,30 T900,30 T1200,30 V60 H0Z"/></svg><svg class="sr-wave w2" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0,30 Q150,0 300,30 T600,30 T900,30 T1200,30 V60 H0Z"/></svg><svg class="sr-wave w1" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0,30 Q150,0 300,30 T600,30 T900,30 T1200,30 V60 H0Z"/></svg>
+        </div>
         <div id="intro-text" class="intro-content">
-            <h1 class="text-3xl font-extrabold text-white tracking-wide mb-2"><span class="text-yellow-400">SUNRISE</span> DETOX</h1>
-            <p class="text-xs text-blue-200 uppercase font-semibold mb-8">Recovery Jeopardy</p>
+            <div>
+                <h1 class="text-3xl font-extrabold text-white tracking-wide mb-2"><span class="text-yellow-400">SUNRISE</span> DETOX</h1>
+                <p class="text-xs text-blue-100 uppercase font-semibold">Game Night</p>
+            </div>
             <button id="intro-btn" class="px-8 py-4 text-lg font-bold text-blue-900 bg-yellow-400 rounded-full shadow-lg">TAP TO START</button>
         </div>
     </div>
 
-    <div id="team-select-screen" class="screen">
+    <div id="choose-screen" class="screen">
         <button onclick="goBackToSplash()" class="absolute top-6 left-6 bg-gray-800 text-white text-xs py-2 px-4 rounded border border-gray-600">&larr; BACK</button>
-        <div class="sun-graphic" style="opacity:1; transform:translateY(0); margin-bottom:20px;"></div>
+        <h1 class="text-2xl font-black text-white mb-6">CHOOSE A GAME</h1>
+        <div class="choose-grid">
+            <button onclick="chooseGame('jeopardy')" class="choose-card cc-jeo"><i class="card-art" data-game="jeo"></i><b>JEOPARDY</b></button>
+            <button onclick="chooseGame('feud')" class="choose-card cc-feud"><i class="card-art" data-game="fd"></i><b>SURVEY SHOWDOWN</b></button>
+        </div>
+        <div class="cs-sea"><svg class="sr-wave s2" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0,30 Q150,0 300,30 T600,30 T900,30 T1200,30 V60 H0Z"/></svg><svg class="sr-wave s1" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0,30 Q150,0 300,30 T600,30 T900,30 T1200,30 V60 H0Z"/></svg></div>
+    </div>
+
+    <div id="fd-setup-screen" class="screen">
+        <button onclick="SDAudio.click(); showScreen('choose-screen')" class="absolute top-6 left-6 bg-gray-800 text-white text-xs py-2 px-4 rounded border border-gray-600">&larr; BACK</button>
+        <h1 class="fd-logo">SUNRISE <span>SURVEY SHOWDOWN</span></h1>
+        <h1 class="text-sm font-black text-gray-400 tracking-widest mb-3 mt-4">DISPLAY</h1>
+        <div class="flex gap-3 mb-2">
+            <button id="fd-mode-tv" onclick="SDAudio.click(); setMode('tv')" class="mode-btn mode-card" data-game="fd" data-dev="tv"></button>
+            <button id="fd-mode-mobile" onclick="SDAudio.click(); setMode('mobile')" class="mode-btn mode-card" data-game="fd" data-dev="mobile"></button>
+        </div>
+        <p id="fd-mode-hint" class="text-xs text-gray-400 mb-6 text-center px-6"></p>
+        <h1 class="text-sm font-black text-gray-400 tracking-widest mb-3">TEAMS</h1>
+        <div class="fd-setup-row">
+            <input id="fd-name-0" class="fd-name-input" maxlength="14" value="TEAM 1" aria-label="Team 1 name">
+            <span class="fd-vs">VS</span>
+            <input id="fd-name-1" class="fd-name-input" maxlength="14" value="TEAM 2" aria-label="Team 2 name">
+        </div>
+        <h1 class="text-sm font-black text-gray-400 tracking-widest mb-3 mt-4">ANSWER CLOCK</h1>
+        <div class="flex gap-2 mb-1">
+            <button id="fd-clock-0" onclick="FD.setClock(0)" class="mode-btn">OFF</button>
+            <button id="fd-clock-5" onclick="FD.setClock(5)" class="mode-btn">5 SEC</button>
+            <button id="fd-clock-10" onclick="FD.setClock(10)" class="mode-btn">10 SEC</button>
+            <button id="fd-clock-15" onclick="FD.setClock(15)" class="mode-btn">15 SEC</button>
+        </div>
+        <p class="text-xs text-gray-400 mb-2 text-center px-6">Counts down while a team answers. At zero you hear TIME'S UP.</p>
+        <h2 class="fd-pick">PICK A SURVEY</h2>
+        <div class="menu-grid" id="fd-set-list"></div>
+    </div>
+
+    <div id="fd-container">
+        <div class="fd-topbar">
+            <button onclick="FD.backToSetup()" class="fd-small-btn">&larr; MENU</button>
+            <div id="fd-round-info" class="fd-round-info">ROUND 1</div>
+            <div class="fd-top-right">
+                <button onclick="FD.toggleKey()" class="fd-small-btn">&#128065; KEY</button>
+                <button id="fd-undo-btn" onclick="FD.undo()" class="fd-small-btn">&#8630; UNDO</button>
+            </div>
+        </div>
+
+        <div class="fd-main">
+        <div class="fd-scorebar">
+            <div class="fd-team" id="fd-team-card-0">
+                <input id="fd-team-name-0" class="fd-team-name" maxlength="14" onchange="FD.renameTeam(0, this.value)" aria-label="Team 1 name">
+                <div class="fd-team-score"><span>$</span><input id="fd-team-score-0" type="number" onchange="FD.setScore(0, this.value)"></div>
+                <div class="fd-ctl-tag" id="fd-ctl-0"></div>
+            </div>
+            <div class="fd-bank-box">
+                <div class="fd-bank-label">ROUND POINTS</div>
+                <div id="fd-bank" class="fd-bank">0</div>
+                <div id="fd-strikes" class="fd-strikes"></div>
+            </div>
+            <div class="fd-team" id="fd-team-card-1">
+                <input id="fd-team-name-1" class="fd-team-name" maxlength="14" onchange="FD.renameTeam(1, this.value)" aria-label="Team 2 name">
+                <div class="fd-team-score"><span>$</span><input id="fd-team-score-1" type="number" onchange="FD.setScore(1, this.value)"></div>
+                <div class="fd-ctl-tag" id="fd-ctl-1"></div>
+            </div>
+        </div>
+
+        <div id="fd-question" class="fd-question"></div>
+        <div id="fd-board" class="fd-board"></div>
+        <div id="fd-clock" class="fd-clock"><div class="fd-clock-bar"><i></i></div><span></span></div>
+        <div id="fd-prompt" class="fd-prompt"></div>
+        <div id="fd-controls" class="fd-controls"></div>
+        </div>
+        <div id="fd-fast" class="fd-fast"></div>
+        <div id="fd-strike-flash" class="fd-strike-flash"></div>
+    </div>
+
+    <div id="team-select-screen" class="screen">
+        <button onclick="SDAudio.click(); showScreen('choose-screen')" class="absolute top-6 left-6 bg-gray-800 text-white text-xs py-2 px-4 rounded border border-gray-600">&larr; BACK</button>
         <h1 class="text-sm font-black text-gray-400 tracking-widest mb-3">DISPLAY</h1>
         <div class="flex gap-3 mb-2">
-            <button id="mode-tv" onclick="SDAudio.click(); setMode('tv')" class="mode-btn">&#128250; TV</button>
-            <button id="mode-mobile" onclick="SDAudio.click(); setMode('mobile')" class="mode-btn">&#128241; MOBILE</button>
+            <button id="mode-tv" onclick="SDAudio.click(); setMode('tv')" class="mode-btn mode-card" data-game="jeo" data-dev="tv"></button>
+            <button id="mode-mobile" onclick="SDAudio.click(); setMode('mobile')" class="mode-btn mode-card" data-game="jeo" data-dev="mobile"></button>
         </div>
         <p id="mode-hint" class="text-xs text-gray-400 mb-8 text-center px-6"></p>
         <h1 class="text-2xl font-black text-white mb-8">HOW MANY TEAMS?</h1>
         <div class="flex gap-4">
-            <button onclick="setTeams(2)" class="menu-btn px-8">2</button>
-            <button onclick="setTeams(3)" class="menu-btn px-8">3</button>
-            <button onclick="setTeams(4)" class="menu-btn px-8">4</button>
+            <button id="tc-2" onclick="setTeams(2)" class="menu-btn px-8">2</button>
+            <button id="tc-3" onclick="setTeams(3)" class="menu-btn px-8">3</button>
+            <button id="tc-4" onclick="setTeams(4)" class="menu-btn px-8">4</button>
         </div>
+        <h1 class="text-sm font-black text-gray-400 tracking-widest mb-3 mt-6">TEAM NAMES</h1>
+        <div id="jeo-names" class="jeo-names">
+            <input id="jeo-name-0" class="fd-name-input" maxlength="14" value="TEAM 1" aria-label="Team 1 name">
+            <input id="jeo-name-1" class="fd-name-input" maxlength="14" value="TEAM 2" aria-label="Team 2 name">
+            <input id="jeo-name-2" class="fd-name-input" maxlength="14" value="TEAM 3" aria-label="Team 3 name">
+            <input id="jeo-name-3" class="fd-name-input" maxlength="14" value="TEAM 4" aria-label="Team 4 name">
+        </div>
+        <button onclick="continueTeams()" class="px-10 py-3 mt-6 text-lg font-bold text-blue-900 bg-yellow-400 rounded-full shadow-lg">CONTINUE</button>
     </div>
 
     <div id="menu-screen" class="screen">
@@ -128,17 +230,29 @@
         </div>
     </div>
 
-    <div id="winner-modal" class="modal">
-        <div class="modal-content bg-yellow-400 justify-center items-center">
-            <h2 class="text-green-900 font-bold">CONGRATULATIONS</h2>
-            <h1 id="winner-name" class="text-4xl font-black text-green-900 my-6 text-center">TEAM</h1>
-            <button onclick="location.reload()" class="game-btn bg-green-900">PLAY AGAIN</button>
+    <div id="winner-modal" class="modal win-screen">
+        <canvas id="win-canvas"></canvas>
+        <div class="win-content">
+            <div id="win-kicker" class="win-kicker">AND THE WINNER IS...</div>
+            <h1 id="winner-name" class="win-name">TEAM</h1>
+            <div id="win-note" class="win-note"></div>
+            <div id="win-extras" class="win-extras">
+                <div class="win-gif-frame"><img id="win-gif" class="win-gif" alt="Celebration"></div>
+                <div id="win-scores" class="win-scores"></div>
+                <div class="win-buttons">
+                    <button id="win-music-btn" onclick="SDWin.toggleMusic()" class="win-btn win-btn-alt">🔊 MUSIC ON</button>
+                    <button onclick="playAnotherGame()" class="win-btn">PLAY ANOTHER GAME</button>
+                </div>
+            </div>
         </div>
     </div>
 
 
     <script src="js/questions.js"></script>
+    <script src="js/feud-questions.js"></script>
     <script src="js/audio.js"></script>
+    <script src="js/win.js"></script>
     <script src="js/game.js"></script>
+    <script src="js/feud.js"></script>
 </body>
 </html>

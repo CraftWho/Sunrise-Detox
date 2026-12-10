@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey Showdown - Host Sheet</title>
+<style>
+    @page { size: letter portrait; margin: 0.45in; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #111; margin: 0; padding: 18px; font-size: 11px; line-height: 1.3; }
+    h1 { font-size: 22px; margin: 0 0 2px; color: #4c1d95; }
+    h2 { font-size: 15px; margin: 0 0 6px; background: #4c1d95; color: #fff; padding: 5px 9px; border-radius: 5px; }
+    h3 { font-size: 11.5px; margin: 0 0 3px; color: #4c1d95; }
+    .sub { color: #555; margin: 0 0 10px; }
+    .page { page-break-after: always; break-after: page; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .box { border: 1.5px solid #c4b5fd; border-radius: 7px; padding: 7px 10px; margin-bottom: 8px; break-inside: avoid; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    ol, ul { margin: 2px 0 0; padding-left: 18px; }
+    li { margin-bottom: 2px; }
+    .rd { border: 1.5px solid #999; border-radius: 6px; padding: 5px 8px; break-inside: avoid; }
+    .rd .q { font-weight: 800; font-size: 11.5px; margin-bottom: 3px; }
+    .rd .tag { float: right; font-size: 9px; font-weight: 800; color: #fff; background: #7c3aed; border-radius: 4px; padding: 1px 5px; }
+    table { border-collapse: collapse; width: 100%; }
+    td { padding: 1.5px 3px; border-bottom: 1px dotted #bbb; }
+    td.n { width: 16px; font-weight: 800; color: #4c1d95; }
+    td.p { width: 30px; text-align: right; font-weight: 800; }
+    .fm { background: #fffbeb; border-color: #f59e0b; }
+    .fm .rd { border-color: #f59e0b; background: #fff; }
+    .note { font-size: 10px; color: #555; }
+    .key { display: inline-block; border: 1px solid #555; border-radius: 3px; padding: 0 4px; font-weight: 800; background: #f3f4f6; }
+    @media screen { body { max-width: 8.3in; margin: 0 auto; background: #fff; } .page { border-bottom: 2px dashed #ccc; padding-bottom: 16px; margin-bottom: 16px; } }
+    @media print { body { padding: 0; } }
+    .noprint { background: #ede9fe; border: 1px solid #c4b5fd; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
+    @media print { .noprint { display: none; } }
+</style>
+</head>
+<body>
+<div class="noprint">This sheet builds itself from <b>js/feud-questions.js</b>, so it always matches the game. Press <b>Ctrl + P</b> (or Print) to print it. It is meant for the <b>host only</b>.</div>
+
+<div class="page">
+    <h1>Sunrise Survey Showdown: Host Sheet</h1>
+    <p class="sub">For the host only. Keep this away from the players and the TV.</p>
+
+    <div class="box">
+        <h3>How a round works</h3>
+        <ol>
+            <li><b>Face-off.</b> One player from each team steps up. The question stays hidden until you tap <b>OPEN THE BUZZERS</b>, which reveals it and arms the buzzers at the same time. Read it out loud. Each player taps their own BUZZ button (or <span class="key">Z</span> = Team 1, <span class="key">M</span> = Team 2 on a keyboard). The first buzz answers.</li>
+            <li>If the answer is the <b>#1 answer</b>, that team wins the face-off. If not, the other team answers. <b>The higher-ranked answer wins.</b> If neither answer is on the board, read the question again and re-open the buzzers.</li>
+            <li>The face-off winner chooses <b>PLAY</b> or <b>PASS</b>.</li>
+            <li><b>Answer clock</b> (OFF, 5, 10 or 15 seconds, set on the setup screen; 15 is the default): counts down while a team answers. At zero you hear TIME'S UP and you decide, usually a strike.</li>
+            <li>The team in control names answers. Tap each correct answer on the board. A wrong answer is a <b>STRIKE</b> (big red X and a buzzer).</li>
+            <li><b>3 strikes</b> and the other team gets <b>one steal guess</b>. If it is on the board, they steal all the round points. If not, the first team keeps them.</li>
+            <li>If a team names every answer, they win the round points. Then tap <b>REVEAL ALL</b> to show what was left, and <b>NEXT ROUND</b>.</li>
+        </ol>
+    </div>
+
+    <div class="grid">
+        <div class="box">
+            <h3>Points</h3>
+            <ul>
+                <li>Each answer is worth its survey points (listed on the next pages).</li>
+                <li>Rounds 1, 2 and 3: <b>normal</b>. Round 4: <b>double</b>. Round 5: <b>triple</b>. The game shows the multiplied number for you.</li>
+                <li>Tie after round 5: a <b>tiebreaker round</b> (normal points) from another survey.</li>
+            </ul>
+        </div>
+        <div class="box">
+            <h3>Judging answers</h3>
+            <ul>
+                <li>Accept answers that <b>mean the same thing</b> (for example "tv" or "television").</li>
+                <li>If an answer is close but not listed, you decide. Say no, or tap the closest match.</li>
+                <li>Made a mistake? Tap <b>UNDO</b>. You can also change a score by tapping it.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="box fm">
+        <h3>Fast Money (bonus round for the winning team)</h3>
+        <ol>
+            <li>Send <b>Player 2</b> out of earshot. <b>Player 1</b> gets <b>20 seconds</b> to answer 5 questions. They can say "pass".</li>
+            <li>For each answer, tap the matching answer chip (turn on <b>KEY</b> to see them) or type the points and tap <b>SET POINTS</b>. No match = <b>PASS / NO ANSWER</b>.</li>
+            <li>Bring in <b>Player 2</b>. Same 5 questions, <b>25 seconds</b>. They <b>cannot repeat</b> Player 1's answer: tap <b>SAME ANSWER</b> for the buzzer, and they try again.</li>
+            <li>Tap <b>START THE REVEAL</b> and reveal row by row. Together they need <b>200 points</b> for the jackpot.</li>
+        </ol>
+    </div>
+
+    <div class="box">
+        <h3>Tips</h3>
+        <ul>
+            <li>On a TV, choose <b>TV</b> on the setup screen so answers stay hidden. The KEY button peeks, but it shows on the TV too.</li>
+            <li>The game picks a new color each time. Tap <b>MENU</b> to leave a game and pick another.</li>
+            <li class="note">The survey points are the host's own estimates of how a typical group would answer, not real survey results.</li>
+        </ul>
+    </div>
+</div>
+
+<div id="sets"></div>
+
+<script src="../js/feud-questions.js"></script>
+<script>
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const label = i => ['x1', 'x1', 'x1', 'DOUBLE x2', 'TRIPLE x3'][i] || 'x1';
+    const table = answers => '<table>' + answers.map((a, i) => `<tr><td class="n">${i + 1}</td><td>${esc(a[0])}</td><td class="p">${a[1]}</td></tr>`).join('') + '</table>';
+
+    document.getElementById('sets').innerHTML = Object.keys(FEUD_SETS).map(key => {
+        const set = FEUD_SETS[key], fast = (FAST_MONEY[key] || []);
+        const rounds = set.rounds.map((r, i) =>
+            `<div class="rd"><span class="tag">${label(i)}</span><div class="q">Round ${i + 1}: ${esc(r.q)}</div>${table(r.a)}</div>`).join('');
+        const fastHtml = fast.map((r, i) =>
+            `<div class="rd"><div class="q">${i + 1}. ${esc(r.q)}</div>${table(r.a)}</div>`).join('');
+        return `<div class="page">
+            <h2>${esc(set.title)}</h2>
+            <div class="grid">${rounds}</div>
+            <div class="box fm" style="margin-top:8px">
+                <h3>Fast Money questions (${FAST_SECONDS[0]} sec for Player 1, ${FAST_SECONDS[1]} sec for Player 2, ${FAST_TARGET} points to win)</h3>
+                <div class="grid" style="grid-template-columns: repeat(3, 1fr)">${fastHtml}</div>
+            </div>
+        </div>`;
+    }).join('');
+</script>
+</body>
+</html>
